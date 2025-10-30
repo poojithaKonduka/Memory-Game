@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎮 Memory Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Start Screen -->
+  <div class="start-screen" id="start-screen">
+    <h1>🧠 Memory Match Game</h1>
+    <p>Enter your name to begin:</p>
+    <input type="text" id="player-name" placeholder="Your name" />
+    <button id="start-btn">▶ Play Game</button>
+  </div>
+
+  <!-- Game Screen -->
+  <div class="game-container hidden" id="game-container">
+    <h2 id="welcome-player">Welcome!</h2>
+
+    <div class="controls">
+      <label for="level">Select Level:</label>
+      <select id="level">
+        <option value="easy">Easy (4x4)</option>
+        <option value="medium">Medium (6x4)</option>
+        <option value="hard">Hard (6x6)</option>
+      </select>
+      <button id="play-btn">▶ Start Level</button>
+      <button id="music-btn">🔊 Music On</button>
+    </div>
+
+    <div id="stats">
+      <p>⏱️ Time: <span id="timer">0</span> sec</p>
+      <p>🏆 Score: <span id="score">0</span></p>
+    </div>
+
+    <div class="grid" id="game-board"></div>
+  </div>
+
+  <!-- 🎉 Win Popup -->
+  <div id="win-popup" class="popup hidden">
+    <div class="popup-content">
+      <h2>🎉 Congratulations!</h2>
+      <p id="final-score"></p>
+      <p>How would you rate this game?</p>
+      <div class="rating" id="rating">
+        <span class="star" data-value="1">⭐</span>
+        <span class="star" data-value="2">⭐</span>
+        <span class="star" data-value="3">⭐</span>
+        <span class="star" data-value="4">⭐</span>
+        <span class="star" data-value="5">⭐</span>
+      </div>
+      <p id="thanks-msg" class="hidden">💖 Thanks for your feedback!</p>
+      <div class="popup-buttons">
+        <button id="play-again-btn">🔁 Play Again</button>
+        <button id="home-btn">🏠 Exit to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎵 Sounds -->
+  <audio id="bgMusic" src="background-music-soft-427131.mp3" loop></audio>
+  <audio id="flipSound" src="wood_plank_flicks.ogg"></audio>
+  <audio id="matchSound" src="clang_and_wobble.ogg"></audio>
+  <audio id="mismatchSound" src="wow-423653.mp3"></audio>
+  <audio id="winSound" src="crowd-cheering-143103.mp3"></audio>
+
+</body>
+</html>
